@@ -28,7 +28,7 @@ export default function HubHomePage() {
     <div className="min-h-screen flex flex-col bg-[#faf8f5] text-stone-900">
       <nav className="bg-white/85 backdrop-blur-md border-b border-stone-200/80 sticky top-0 z-30">
         <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
-          <Link href="/" className="font-extrabold text-xl tracking-tight text-stone-900 flex items-center gap-2">
+          <Link href="/" className="font-extrabold text-xl tracking-tight text-stone-900 flex items-center gap-2.5">
             <span className="w-8 h-8 rounded-xl bg-stone-950 text-amber-400 inline-flex items-center justify-center text-sm font-black">
               K
             </span>
@@ -44,7 +44,7 @@ export default function HubHomePage() {
               rel="noopener noreferrer"
               className="hover:text-amber-700 transition inline-flex items-center gap-1"
             >
-              Playbooks
+              {hubData.shopName}
             </a>
             <Link href="/about" className="hover:text-stone-900 transition hidden sm:inline">
               About
@@ -58,8 +58,8 @@ export default function HubHomePage() {
       </nav>
 
       <header className="bg-stone-950 text-stone-50 border-b border-stone-800">
-        <div className="max-w-6xl mx-auto px-5 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-8 space-y-5">
+        <div className="max-w-6xl mx-auto px-5 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7 space-y-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/25 text-amber-300 text-xs font-bold tracking-wider uppercase">
               <Sparkles className="w-3.5 h-3.5" />
               Editorial Product Directories &amp; Guides
@@ -68,7 +68,7 @@ export default function HubHomePage() {
               Practical Everyday Finds, Researched &amp; Organized by Niche
             </h1>
             <p className="text-stone-300 text-base md:text-lg max-w-2xl leading-relaxed">
-              {hubData.tagline}. Explore our niche-specific Amazon product directories, step-by-step home guides, and quick-read digital playbooks.
+              {hubData.tagline}. Explore {totalProducts}+ curated Amazon essentials and {totalGuides} practical step-by-step home guides.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
@@ -84,23 +84,26 @@ export default function HubHomePage() {
                 className="inline-flex items-center gap-2 bg-stone-900 hover:bg-stone-800 border border-stone-700 text-stone-100 font-semibold text-sm px-5 py-3 rounded-xl transition"
               >
                 <BookMarked className="w-4 h-4 text-amber-400" />
-                Digital Playbooks
+                {hubData.shopName}
               </a>
             </div>
           </div>
 
-          <div className="lg:col-span-4 grid grid-cols-2 gap-3">
-            <div className="bg-stone-900 border border-stone-800 rounded-2xl p-5 space-y-1">
-              <p className="text-3xl font-extrabold text-amber-400">{hubData.directories.length}</p>
-              <p className="text-xs font-semibold text-stone-400 uppercase tracking-wider">Active Niches</p>
+          <div className="lg:col-span-5 grid grid-cols-2 gap-3">
+            <div className="aspect-square rounded-2xl overflow-hidden border border-stone-800 bg-stone-900">
+              <img src="/images/cats-1.jpg" alt="Indoor cat care essentials" className="w-full h-full object-cover" />
             </div>
-            <div className="bg-stone-900 border border-stone-800 rounded-2xl p-5 space-y-1">
-              <p className="text-3xl font-extrabold text-white">{totalProducts}+</p>
-              <p className="text-xs font-semibold text-stone-400 uppercase tracking-wider">Curated Picks</p>
+            <div className="aspect-square rounded-2xl overflow-hidden border border-stone-800 bg-stone-900">
+              <img src="/images/kitchen-1.jpg" alt="Organized pantry containers" className="w-full h-full object-cover" />
             </div>
-            <div className="bg-stone-900 border border-stone-800 rounded-2xl p-5 space-y-1 col-span-2">
-              <p className="text-2xl font-extrabold text-emerald-400">{totalGuides} Practical Guides</p>
-              <p className="text-xs text-stone-400">Problem-first tutorials, comparison listicles &amp; daily checklists</p>
+            <div className="aspect-square rounded-2xl overflow-hidden border border-stone-800 bg-stone-900">
+              <img src="/images/kitchen-2.jpg" alt="Under-sink pull-out cabinet organizer" className="w-full h-full object-cover" />
+            </div>
+            <div className="aspect-square rounded-2xl overflow-hidden border border-stone-800 bg-stone-900 relative">
+              <img src="/images/cats-2.jpg" alt="Stainless steel cat water fountain" className="w-full h-full object-cover" />
+              <div className="absolute inset-x-2 bottom-2 bg-stone-950/85 backdrop-blur-xs border border-stone-700 rounded-xl px-3 py-1.5 text-center">
+                <p className="text-[11px] font-extrabold text-amber-400">{totalProducts}+ Picks · {totalGuides} Guides</p>
+              </div>
             </div>
           </div>
         </div>
@@ -114,41 +117,60 @@ export default function HubHomePage() {
               Our Curated Niche Directories
             </h2>
             <p className="text-sm text-stone-600">
-              Each KinFinds directory focuses deeply on one everyday problem space—with zero clutter or static price guesses.
+              Each KinFinds directory focuses deeply on one everyday problem space—with real lifestyle visuals and zero clutter.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
             {hubData.directories.map((dir) => (
               <div
                 key={dir.slug}
-                className="bg-white border border-stone-200/90 rounded-3xl p-7 flex flex-col justify-between space-y-6 hover:border-amber-400 hover:shadow-md transition"
+                className="bg-white border border-stone-200/90 rounded-3xl overflow-hidden flex flex-col justify-between hover:border-amber-400 hover:shadow-lg transition group"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-3 py-1 rounded-full">
+                <div>
+                  <a href={dir.url} target="_blank" rel="noopener noreferrer" className="block aspect-[16/9] bg-stone-100 overflow-hidden relative">
+                    <img
+                      src={dir.coverImage}
+                      alt={dir.brandName}
+                      className="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300"
+                    />
+                    <span className="absolute top-3 left-3 text-[11px] font-extrabold uppercase tracking-wider text-stone-900 bg-white/95 backdrop-blur-xs px-3 py-1 rounded-full shadow-xs">
                       {dir.category}
                     </span>
-                    <span className="text-xs font-semibold text-stone-500">
+                    <span className="absolute top-3 right-3 text-[11px] font-bold text-white bg-stone-950/80 backdrop-blur-xs px-3 py-1 rounded-full">
                       {dir.productCount} Picks · {dir.guideCount} Guides
                     </span>
-                  </div>
-                  <h3 className="text-2xl font-extrabold text-stone-900">{dir.brandName}</h3>
-                  <p className="text-sm text-stone-600 leading-relaxed">{dir.description}</p>
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {dir.highlights.map((h) => (
-                      <span
-                        key={h}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-stone-700 bg-stone-100 px-2.5 py-1 rounded-lg"
-                      >
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                        {h}
-                      </span>
-                    ))}
+                  </a>
+
+                  <div className="p-6 space-y-4">
+                    <div className="grid grid-cols-3 gap-2.5">
+                      {dir.previewImages.map((imgSrc, i) => (
+                        <div key={i} className="aspect-square rounded-xl overflow-hidden bg-stone-100 border border-stone-200/70">
+                          <img src={imgSrc} alt={`${dir.brandName} pick ${i + 1}`} className="w-full h-full object-cover" />
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="space-y-2">
+                      <h3 className="text-2xl font-extrabold text-stone-900">{dir.brandName}</h3>
+                      <p className="text-sm text-stone-600 leading-relaxed">{dir.description}</p>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                      {dir.highlights.map((h) => (
+                        <span
+                          key={h}
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-stone-700 bg-stone-100 px-2.5 py-1 rounded-lg"
+                        >
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                          {h}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-stone-100">
+                <div className="px-6 py-4 bg-stone-50/70 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3">
                   <a
                     href={dir.url}
                     target="_blank"
@@ -171,27 +193,36 @@ export default function HubHomePage() {
           </div>
         </section>
 
-        <section className="bg-gradient-to-br from-amber-50 via-white to-stone-50 border border-amber-200/80 rounded-3xl p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2.5 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold uppercase tracking-wider">
+        <section className="bg-white border border-stone-200/90 rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-xs">
+          <div className="lg:col-span-5 aspect-[16/10] lg:aspect-auto bg-stone-100 overflow-hidden">
+            <img
+              src="/images/gumroad-banner.jpg"
+              alt="KinFinds Press Digital Playbooks"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="lg:col-span-7 p-7 md:p-10 flex flex-col justify-center space-y-4 bg-gradient-to-br from-amber-50/60 via-white to-stone-50">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold uppercase tracking-wider self-start">
               <BookOpen className="w-3.5 h-3.5" />
-              KinFinds Digital Store · shop.kinfinds.com
+              {hubData.shopName} · shop.kinfinds.com
             </div>
             <h2 className="text-2xl md:text-3xl font-extrabold text-stone-900 tracking-tight">
               5-Chapter Quick-Read Playbooks &amp; Checklists
             </h2>
             <p className="text-sm md:text-base text-stone-600 leading-relaxed">
-              Want a printable, step-by-step system without endless scrolling? Grab our concise 5-chapter digital playbooks on Gumroad—designed for busy households.
+              Want a printable, step-by-step system without endless scrolling? Grab our concise 5-chapter digital playbooks on {hubData.shopName}—designed for busy households.
             </p>
+            <div className="pt-1">
+              <a
+                href={hubData.shopUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-stone-900 hover:bg-amber-700 text-white font-bold text-sm px-6 py-3.5 rounded-2xl transition shadow-sm"
+              >
+                Visit {hubData.shopName} <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
           </div>
-          <a
-            href={hubData.shopUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0 inline-flex items-center gap-2 bg-stone-900 hover:bg-amber-700 text-white font-bold text-sm px-6 py-3.5 rounded-2xl transition shadow-sm"
-          >
-            Browse Playbooks <ExternalLink className="w-4 h-4" />
-          </a>
         </section>
 
         <section className="bg-white border border-stone-200 rounded-3xl p-8 md:p-12 space-y-6">
@@ -219,7 +250,7 @@ export default function HubHomePage() {
           <Link href="/" className="hover:text-stone-900">Hub</Link>
           <a href="https://cats.kinfinds.com" target="_blank" rel="noopener noreferrer" className="hover:text-stone-900">Cat Care</a>
           <a href="https://kitchen.kinfinds.com" target="_blank" rel="noopener noreferrer" className="hover:text-stone-900">Kitchen</a>
-          <a href={hubData.shopUrl} target="_blank" rel="noopener noreferrer" className="hover:text-stone-900">Playbooks</a>
+          <a href={hubData.shopUrl} target="_blank" rel="noopener noreferrer" className="hover:text-stone-900">{hubData.shopName}</a>
           <Link href="/about" className="hover:text-stone-900">About</Link>
           <Link href="/privacy" className="hover:text-stone-900">Privacy &amp; Disclosure</Link>
         </div>

@@ -2,6 +2,7 @@
   "brandName": "KinFinds",
   "tagline": "Curated Home, Pet & Kitchen Product Directories, Practical Guides & Digital Playbooks",
   "partnerTag": "catkudos-20",
+  "shopName": "KinFinds Press",
   "shopUrl": "https://shop.kinfinds.com",
   "directories": [
     {
@@ -13,6 +14,8 @@
       "pinterestUrl": "https://www.pinterest.com/purrfecthomefinds/",
       "productCount": 53,
       "guideCount": 12,
+      "coverImage": "/images/cats-cover.jpg",
+      "previewImages": ["/images/cats-1.jpg", "/images/cats-2.jpg", "/images/cats-3.jpg"],
       "description": "Odor-free stainless steel litter boxes, moving water fountains, dental treats, and practical indoor cat care guides.",
       "highlights": ["Stainless Steel Litter", "Hydration Fountains", "12 Editorial Guides"]
     },
@@ -25,6 +28,8 @@
       "pinterestUrl": "https://www.pinterest.com/tidynestkitchenfinds/",
       "productCount": 56,
       "guideCount": 6,
+      "coverImage": "/images/kitchen-cover.jpg",
+      "previewImages": ["/images/kitchen-1.jpg", "/images/kitchen-2.jpg", "/images/kitchen-3.jpg"],
       "description": "Airtight Tritan & glass pantry containers, L-shaped under-sink pull-outs, fridge bins, spice turntables, and bamboo drawer organizers.",
       "highlights": ["Airtight Pantry Sets", "Under-Sink Pull-Outs", "6 Storage Guides"]
     }
