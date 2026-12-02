@@ -1,6 +1,6 @@
 {
   "brandName": "KinFinds",
-  "tagline": "Curated Home, Pet & Kitchen Product Directories, Practical Guides & Digital Playbooks",
+  "tagline": "Curated Home, Pet, Kitchen & Workspace Product Directories, Practical Guides & Digital Playbooks",
   "partnerTag": "catkudos-20",
   "shopName": "KinFinds Press",
   "shopUrl": "https://shop.kinfinds.com",
@@ -32,6 +32,20 @@
       "previewImages": ["/images/kitchen-1.jpg", "/images/kitchen-2.jpg", "/images/kitchen-3.jpg"],
       "description": "Airtight Tritan & glass pantry containers, L-shaped under-sink pull-outs, fridge bins, spice turntables, and bamboo drawer organizers.",
       "highlights": ["Airtight Pantry Sets", "Under-Sink Pull-Outs", "6 Storage Guides"]
+    },
+    {
+      "slug": "desk-organization",
+      "brandName": "CalmDesk Studio Finds",
+      "category": "Home Office & Desk Organization",
+      "url": "https://desk.kinfinds.com",
+      "pinterestHandle": "",
+      "pinterestUrl": "",
+      "productCount": 54,
+      "guideCount": 6,
+      "coverImage": "/images/desk-cover.jpg",
+      "previewImages": ["/images/desk-1.jpg", "/images/desk-2.jpg", "/images/desk-3.jpg"],
+      "description": "Dual monitor risers, no-drill under-desk cable trays, clamp-on drawers, wool felt desk mats, pegboards, and aluminum vertical laptop stands.",
+      "highlights": ["Monitor Risers", "No-Drill Cable Trays", "6 Workspace Guides"]
     }
   ]
 }

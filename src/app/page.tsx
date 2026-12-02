@@ -123,7 +123,7 @@ export default function HubHomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
             {hubData.directories.map((dir) => (
               <div
                 key={dir.slug}
@@ -181,14 +181,16 @@ export default function HubHomePage() {
                   >
                     Visit Directory <ExternalLink className="w-4 h-4" />
                   </a>
-                  <a
-                    href={dir.pinterestUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs font-bold text-rose-700 hover:text-rose-800"
-                  >
-                    Pinterest ({dir.pinterestHandle})
-                  </a>
+                  {dir.pinterestUrl && (
+                    <a
+                      href={dir.pinterestUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-bold text-rose-700 hover:text-rose-800"
+                    >
+                      Pinterest ({dir.pinterestHandle})
+                    </a>
+                  )}
                 </div>
               </div>
             ))}
