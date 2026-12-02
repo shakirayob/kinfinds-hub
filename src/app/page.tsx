@@ -29,9 +29,11 @@ export default function HubHomePage() {
       <nav className="bg-white/85 backdrop-blur-md border-b border-stone-200/80 sticky top-0 z-30">
         <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
           <Link href="/" className="font-extrabold text-xl tracking-tight text-stone-900 flex items-center gap-2.5">
-            <span className="w-8 h-8 rounded-xl bg-stone-950 text-amber-400 inline-flex items-center justify-center text-sm font-black">
-              K
-            </span>
+            <img
+              src="/images/kinfinds-logo.png"
+              alt={`${hubData.brandName} logo`}
+              className="w-8 h-8 rounded-xl object-cover border border-stone-200"
+            />
             {hubData.brandName}
           </Link>
           <div className="flex items-center gap-5 text-sm font-semibold text-stone-600">
