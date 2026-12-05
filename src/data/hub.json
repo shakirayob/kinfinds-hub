@@ -15,9 +15,24 @@
       "productCount": 53,
       "guideCount": 12,
       "coverImage": "/images/cats-cover.jpg",
-      "previewImages": ["/images/cats-1.jpg", "/images/cats-2.jpg", "/images/cats-3.jpg"],
+      "previewImages": [
+        "/images/cats-1.jpg",
+        "/images/cats-2.jpg",
+        "/images/cats-3.jpg"
+      ],
       "description": "Odor-free stainless steel litter boxes, moving water fountains, dental treats, and practical indoor cat care guides.",
-      "highlights": ["Stainless Steel Litter", "Hydration Fountains", "12 Editorial Guides"]
+      "highlights": [
+        "Stainless Steel Litter",
+        "Hydration Fountains",
+        "12 Editorial Guides"
+      ],
+      "ebook": {
+        "title": "A Happier Cat, a Fresher Home",
+        "subtitle": "Set up cat-friendly spaces, reduce litter-box odor, and build a calm two-minute grooming routine. Instant PDF + EPUB.",
+        "priceLabel": "$4.99",
+        "gumroadUrl": "https://shop.kinfinds.com/l/a-happier-cat-a-fresher-home",
+        "coverImage": "/images/playbook-pet-cat-care.jpg"
+      }
     },
     {
       "slug": "kitchen-organization",
@@ -29,9 +44,24 @@
       "productCount": 56,
       "guideCount": 6,
       "coverImage": "/images/kitchen-cover.jpg",
-      "previewImages": ["/images/kitchen-1.jpg", "/images/kitchen-2.jpg", "/images/kitchen-3.jpg"],
+      "previewImages": [
+        "/images/kitchen-1.jpg",
+        "/images/kitchen-2.jpg",
+        "/images/kitchen-3.jpg"
+      ],
       "description": "Airtight Tritan & glass pantry containers, L-shaped under-sink pull-outs, fridge bins, spice turntables, and bamboo drawer organizers.",
-      "highlights": ["Airtight Pantry Sets", "Under-Sink Pull-Outs", "6 Storage Guides"]
+      "highlights": [
+        "Airtight Pantry Sets",
+        "Under-Sink Pull-Outs",
+        "6 Storage Guides"
+      ],
+      "ebook": {
+        "title": "The Calm Kitchen",
+        "subtitle": "Organize counters, cabinets, and pantry staples with simple systems built for busy cooks and small kitchens. Instant PDF + EPUB.",
+        "priceLabel": "$4.99",
+        "gumroadUrl": "https://shop.kinfinds.com/l/the-calm-kitchen",
+        "coverImage": "/images/playbook-kitchen-organization.jpg"
+      }
     },
     {
       "slug": "desk-organization",
@@ -41,11 +71,19 @@
       "pinterestHandle": "@calmdeskfinds",
       "pinterestUrl": "https://www.pinterest.com/calmdeskfinds/",
       "productCount": 54,
-      "guideCount": 6,
+      "guideCount": 9,
       "coverImage": "/images/desk-cover.jpg",
-      "previewImages": ["/images/desk-1.jpg", "/images/desk-2.jpg", "/images/desk-3.jpg"],
+      "previewImages": [
+        "/images/desk-1.jpg",
+        "/images/desk-2.jpg",
+        "/images/desk-3.jpg"
+      ],
       "description": "Dual monitor risers, no-drill under-desk cable trays, clamp-on drawers, wool felt desk mats, pegboards, and aluminum vertical laptop stands.",
-      "highlights": ["Monitor Risers", "No-Drill Cable Trays", "6 Workspace Guides"]
+      "highlights": [
+        "Monitor Risers",
+        "No-Drill Cable Trays",
+        "6 Workspace Guides"
+      ]
     }
   ]
 }
