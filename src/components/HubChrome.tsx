@@ -42,7 +42,7 @@ export function HubHeader({ activePath = "/" }: { activePath?: "/" | "/about" | 
 
         {/* Desktop Niche Switcher + Links */}
         <nav className="hidden md:flex items-center gap-2">
-          {network.niches.map((n) => (
+          {network.niches.slice(0, 3).map((n) => (
             <a
               key={n.slug}
               href={n.url}
@@ -56,6 +56,14 @@ export function HubHeader({ activePath = "/" }: { activePath?: "/" | "/about" | 
               <ArrowUpRight className="w-3 h-3 opacity-70" />
             </a>
           ))}
+          {network.niches.length > 3 && (
+            <a
+              href="#directories"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-[#E2D6C5] text-xs font-bold text-stone-700 hover:border-[#C85A32] hover:text-[#C85A32] transition"
+            >
+              All {network.niches.length} Spaces ↓
+            </a>
+          )}
 
           <span className="h-4 w-px bg-[#E2D6C5] mx-1.5" />
 
@@ -104,12 +112,12 @@ export function HubHeader({ activePath = "/" }: { activePath?: "/" | "/about" | 
 
       {/* Mobile Slide-Down Drawer */}
       {open && (
-        <div className="md:hidden border-t border-[#E8DFD3] bg-[#FAF6F0] px-4 py-4 space-y-4 shadow-xl">
+        <div className="md:hidden border-t border-[#E8DFD3] bg-[#FAF6F0] px-4 py-4 space-y-4 shadow-xl max-h-[78vh] overflow-y-auto">
           <div className="space-y-2">
             <p className="text-[11px] font-extrabold uppercase tracking-wider text-stone-500 px-1">
-              Jump to a Niche Space
+              Jump to a Niche Space ({network.niches.length})
             </p>
-            <div className="grid gap-2">
+            <div className="grid grid-cols-2 gap-2">
               {network.niches.map((n) => (
                 <a
                   key={n.slug}
@@ -118,18 +126,18 @@ export function HubHeader({ activePath = "/" }: { activePath?: "/" | "/about" | 
                   rel="noopener noreferrer"
                   onClick={() => setOpen(false)}
                   style={{ backgroundColor: n.theme.softBg, borderColor: n.theme.softBorder }}
-                  className="flex items-center justify-between p-3 rounded-2xl border"
+                  className="flex items-center justify-between p-2.5 rounded-xl border"
                 >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="text-lg shrink-0">{n.emoji}</span>
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="text-base shrink-0">{n.emoji}</span>
                     <div className="min-w-0">
-                      <p className="text-sm font-extrabold text-stone-900 truncate">{n.brandName}</p>
-                      <p className="text-[11px] font-medium text-stone-600 truncate">
-                        {n.productCount} picks · {n.guideCount} guides
+                      <p className="text-xs font-extrabold text-stone-900 truncate">{n.shortName}</p>
+                      <p className="text-[10px] font-medium text-stone-600 truncate">
+                        {n.productCount} picks
                       </p>
                     </div>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 shrink-0" style={{ color: n.theme.accent }} />
+                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" style={{ color: n.theme.accent }} />
                 </a>
               ))}
             </div>
@@ -179,24 +187,24 @@ export function HubFooter() {
             <p className="text-xs font-extrabold uppercase tracking-wider text-stone-500">
               Our Niche Spaces
             </p>
-            <ul className="space-y-2 text-sm font-bold">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-xs font-bold">
               {network.niches.map((n) => (
                 <li key={n.slug}>
                   <a
                     href={n.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-stone-800 hover:text-[#C85A32] transition"
+                    className="inline-flex items-center gap-1.5 text-stone-800 hover:text-[#C85A32] transition"
                   >
                     <span>{n.emoji}</span>
-                    <span>{n.brandName}</span>
-                    <span className="text-xs font-medium text-stone-500">
-                      ({n.productCount} picks)
+                    <span className="truncate">{n.shortName}</span>
+                    <span className="text-[11px] font-medium text-stone-500">
+                      ({n.productCount})
                     </span>
                   </a>
                 </li>
               ))}
-              <li>
+              <li className="sm:col-span-2 pt-1">
                 <a
                   href={network.shopUrl}
                   target="_blank"

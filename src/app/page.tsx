@@ -76,7 +76,7 @@ export default function HubHomePage() {
               <p className="text-xs font-extrabold uppercase tracking-wider text-stone-500">
                 Tap the corner that bugs you most:
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 {network.niches.map((n) => (
                   <a
                     key={n.slug}
@@ -87,26 +87,24 @@ export default function HubHomePage() {
                       backgroundColor: "#FFFFFF",
                       borderColor: n.theme.softBorder,
                     }}
-                    className="group flex sm:flex-col items-center sm:items-start justify-between gap-3 p-3.5 rounded-2xl border-2 hover:shadow-md hover:-translate-y-0.5 transition"
+                    className="group flex items-center gap-2.5 p-2.5 sm:p-3 rounded-2xl border-2 hover:shadow-md hover:-translate-y-0.5 transition"
                   >
-                    <div className="flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2 min-w-0">
-                      <span
-                        style={{ backgroundColor: n.theme.softBg }}
-                        className="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0"
+                    <span
+                      style={{ backgroundColor: n.theme.softBg }}
+                      className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-base shrink-0"
+                    >
+                      {n.emoji}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-extrabold text-stone-900 leading-tight truncate">
+                        {n.shortName}
+                      </p>
+                      <p
+                        style={{ color: n.theme.accent }}
+                        className="text-[10px] font-bold mt-0.5 inline-flex items-center gap-0.5 truncate"
                       >
-                        {n.emoji}
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-xs font-extrabold text-stone-900 leading-snug">
-                          {n.problemQuestion}
-                        </p>
-                        <p
-                          style={{ color: n.theme.accent }}
-                          className="text-[11px] font-bold mt-0.5 inline-flex items-center gap-1"
-                        >
-                          Open {n.shortName} ({n.productCount}) <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition" />
-                        </p>
-                      </div>
+                        {n.productCount} picks <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition" />
+                      </p>
                     </div>
                   </a>
                 ))}
@@ -114,10 +112,10 @@ export default function HubHomePage() {
             </div>
           </div>
 
-          {/* Editorial Collage (3 Niche Polaroid Cards) */}
+          {/* Editorial Collage (Top 3 Niche Polaroid Cards) */}
           <div className="lg:col-span-5">
             <div className="grid grid-cols-3 lg:grid-cols-2 gap-2.5 sm:gap-3.5">
-              {hubData.directories.map((dir, i) => {
+              {hubData.directories.slice(0, 3).map((dir, i) => {
                 const meta = nicheMetaBySlug.get(dir.slug);
                 return (
                   <a
@@ -159,7 +157,7 @@ export default function HubHomePage() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
               <span className="text-xs font-extrabold uppercase tracking-wider text-[#C85A32]">
-                3 Dedicated Niche Directories
+                {hubData.directories.length} Dedicated Niche Directories
               </span>
               <h2 className="font-editorial font-bold text-2xl sm:text-3xl text-[#1F1A17] mt-1">
                 Explore by Room &amp; Routine
@@ -170,7 +168,7 @@ export default function HubHomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {hubData.directories.map((dir) => {
               const meta = nicheMetaBySlug.get(dir.slug);
               const accent = meta?.theme.accent || "#C85A32";

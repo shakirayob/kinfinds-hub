@@ -91,6 +91,125 @@
         "gumroadUrl": "https://shop.kinfinds.com/l/the-15-minute-calmdesk-reset",
         "coverImage": "/images/playbook-desk-organization.jpg"
       }
+    },
+    {
+      "slug": "closet-organization",
+      "brandName": "NeatCloset Finds",
+      "category": "NeatCloset Finds",
+      "url": "https://closet.kinfinds.com",
+      "pinterestHandle": "@neatclosetfinds",
+      "pinterestUrl": "https://www.pinterest.com/neatclosetfinds/",
+      "productCount": 60,
+      "guideCount": 3,
+      "coverImage": "/images/gumroad-banner.jpg",
+      "previewImages": [],
+      "description": "Slim Velvet Hangers, Clear Under-Bed Bins, Acrylic Shelf Dividers & Purse Organizers",
+      "highlights": [
+        "0 Curated Picks",
+        "3 Practical Guides"
+      ]
+    },
+    {
+      "slug": "bathroom-organization",
+      "brandName": "FreshVanity Finds",
+      "category": "FreshVanity Finds",
+      "url": "https://bath.kinfinds.com",
+      "pinterestHandle": "@freshvanityfinds",
+      "pinterestUrl": "https://www.pinterest.com/freshvanityfinds/",
+      "productCount": 60,
+      "guideCount": 3,
+      "coverImage": "/images/gumroad-banner.jpg",
+      "previewImages": [],
+      "description": "2-Tier Under-Sink Pull-Outs, Clear Vanity Drawers & Rustproof Adhesive Shower Caddies",
+      "highlights": [
+        "0 Curated Picks",
+        "3 Practical Guides"
+      ]
+    },
+    {
+      "slug": "cozy-bedroom",
+      "brandName": "SoftNest Bedroom Finds",
+      "category": "SoftNest Bedroom Finds",
+      "url": "https://bedroom.kinfinds.com",
+      "pinterestHandle": "@softnestbedroom",
+      "pinterestUrl": "https://www.pinterest.com/softnestbedroom/",
+      "productCount": 60,
+      "guideCount": 3,
+      "coverImage": "/images/gumroad-banner.jpg",
+      "previewImages": [],
+      "description": "Warm Amber Bedside Lamps, Felt Bedside Caddies & Breathable Washed Linen Bedding",
+      "highlights": [
+        "0 Curated Picks",
+        "3 Practical Guides"
+      ]
+    },
+    {
+      "slug": "coffee-tea-station",
+      "brandName": "BrewCorner Finds",
+      "category": "BrewCorner Finds",
+      "url": "https://coffee.kinfinds.com",
+      "pinterestHandle": "@brewcornerfinds",
+      "pinterestUrl": "https://www.pinterest.com/brewcornerfinds/",
+      "productCount": 60,
+      "guideCount": 3,
+      "coverImage": "/images/gumroad-banner.jpg",
+      "previewImages": [],
+      "description": "Tiered Wood Coffee Racks, Glass Syrup Pump Dispensers, Frothers & Tea Organizers",
+      "highlights": [
+        "0 Curated Picks",
+        "3 Practical Guides"
+      ]
+    },
+    {
+      "slug": "dog-care",
+      "brandName": "HappyPaws Home Finds",
+      "category": "HappyPaws Home Finds",
+      "url": "https://dogs.kinfinds.com",
+      "pinterestHandle": "@happypawshomefinds",
+      "pinterestUrl": "https://www.pinterest.com/happypawshomefinds/",
+      "productCount": 60,
+      "guideCount": 3,
+      "coverImage": "/images/gumroad-banner.jpg",
+      "previewImages": [],
+      "description": "Washable Orthopedic Dog Beds, Slow-Feeder Bowls, Paw Washers & Tidy Pet Gear",
+      "highlights": [
+        "0 Curated Picks",
+        "3 Practical Guides"
+      ]
+    },
+    {
+      "slug": "small-apartment",
+      "brandName": "TinyNest Living Finds",
+      "category": "TinyNest Living Finds",
+      "url": "https://apartment.kinfinds.com",
+      "pinterestHandle": "@tinynestfinds",
+      "pinterestUrl": "https://www.pinterest.com/tinynestfinds/",
+      "productCount": 60,
+      "guideCount": 3,
+      "coverImage": "/images/gumroad-banner.jpg",
+      "previewImages": [],
+      "description": "Slim 3-Tier Rolling Gap Carts, Over-Door Pocket Organizers & Foldable Drying Racks",
+      "highlights": [
+        "0 Curated Picks",
+        "3 Practical Guides"
+      ]
+    },
+    {
+      "slug": "laundry-cleaning",
+      "brandName": "FreshLaundry Finds",
+      "category": "FreshLaundry Finds",
+      "url": "https://laundry.kinfinds.com",
+      "pinterestHandle": "@freshlaundryfinds",
+      "pinterestUrl": "https://www.pinterest.com/freshlaundryfinds/",
+      "productCount": 60,
+      "guideCount": 3,
+      "coverImage": "/images/gumroad-banner.jpg",
+      "previewImages": [],
+      "description": "2-Section Collapsible Hampers, Magnetic Lint Bins, Pod Jars & Cordless Spin Scrubbers",
+      "highlights": [
+        "0 Curated Picks",
+        "3 Practical Guides"
+      ]
     }
   ]
 }
