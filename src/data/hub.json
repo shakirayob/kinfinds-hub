@@ -210,6 +210,40 @@
         "0 Curated Picks",
         "3 Practical Guides"
       ]
+    },
+    {
+      "slug": "outdoor-camping",
+      "brandName": "TrailNest Camp Finds",
+      "category": "Outdoor Camping & Weekend Trail Gear",
+      "url": "https://camping.kinfinds.com",
+      "pinterestHandle": "@trailnestfinds",
+      "pinterestUrl": "https://www.pinterest.com/trailnestfinds/",
+      "productCount": 45,
+      "guideCount": 3,
+      "coverImage": "https://m.media-amazon.com/images/I/71ggQ7ZqUCL._AC_UL320_.jpg",
+      "previewImages": [],
+      "description": "Rechargeable Camp Lanterns, Ultralight Folding Chairs & Compact Camp Cookware",
+      "highlights": [
+        "45 Curated Picks",
+        "3 Practical Guides"
+      ]
+    },
+    {
+      "slug": "meal-prep-lunchbox",
+      "brandName": "FreshPrep Kitchen Finds",
+      "category": "Meal Prep & Lunchbox Essentials",
+      "url": "https://mealprep.kinfinds.com",
+      "pinterestHandle": "@freshprepfinds",
+      "pinterestUrl": "https://www.pinterest.com/freshprepfinds/",
+      "productCount": 48,
+      "guideCount": 3,
+      "coverImage": "https://m.media-amazon.com/images/I/71FEUOgXhfS._AC_UL320_.jpg",
+      "previewImages": [],
+      "description": "Leakproof Glass Meal Prep Containers, Stackable Bento Boxes & Insulated Food Jars",
+      "highlights": [
+        "48 Curated Picks",
+        "3 Practical Guides"
+      ]
     }
   ]
 }
