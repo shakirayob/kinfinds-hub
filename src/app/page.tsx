@@ -117,8 +117,8 @@ export default function HubHomePage() {
             </div>
           </div>
 
-          {/* Editorial Collage (Top 3 Niche Polaroid Cards) */}
-          <div className="lg:col-span-5">
+          {/* Editorial Collage (Top 3 Niche Polaroid Cards - Desktop Only) */}
+          <div className="hidden lg:block lg:col-span-5">
             <div className="grid grid-cols-3 lg:grid-cols-2 gap-2.5 sm:gap-3.5">
               {hubData.directories.slice(0, 3).map((dir, i) => {
                 const meta = nicheMetaBySlug.get(dir.slug);
