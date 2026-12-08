@@ -202,7 +202,7 @@ export default function HubHomePage() {
                     >
                       <img
                         src={dir.coverImage}
-                        alt={dir.brandName}
+                        alt={`${dir.brandName} — ${dir.category} curated room banner`}
                         loading="lazy"
                         className="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500"
                       />
@@ -241,7 +241,7 @@ export default function HubHomePage() {
                           >
                             <img
                               src={imgSrc}
-                              alt={`${dir.brandName} preview ${i + 1}`}
+                              alt={`${dir.brandName} ${dir.category} curated pick ${i + 1}`}
                               loading="lazy"
                               className="w-full h-full object-contain"
                             />
