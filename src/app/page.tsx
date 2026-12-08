@@ -226,13 +226,13 @@ export default function HubHomePage() {
                         {dir.previewImages.map((imgSrc, i) => (
                           <div
                             key={i}
-                            className="aspect-square rounded-xl overflow-hidden bg-stone-50 border border-stone-200/70"
+                            className="aspect-square rounded-xl overflow-hidden bg-white p-1.5 border border-stone-200/70"
                           >
                             <img
                               src={imgSrc}
                               alt={`${dir.brandName} preview ${i + 1}`}
                               loading="lazy"
-                              className="w-full h-full object-cover"
+                              className="w-full h-full object-contain"
                             />
                           </div>
                         ))}
