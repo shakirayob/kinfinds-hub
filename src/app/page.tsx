@@ -77,7 +77,11 @@ export default function HubHomePage() {
                 Tap the corner that bugs you most:
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                {network.niches.map((n) => (
+                {network.niches.map((n) => {
+                  const liveCount =
+                    hubData.directories.find((d) => d.slug === n.slug)?.productCount ??
+                    n.productCount;
+                  return (
                   <a
                     key={n.slug}
                     href={n.url}
@@ -103,11 +107,12 @@ export default function HubHomePage() {
                         style={{ color: n.theme.accent }}
                         className="text-[10px] font-bold mt-0.5 inline-flex items-center gap-0.5 truncate"
                       >
-                        {n.productCount} picks <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition" />
+                        {liveCount} picks <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition" />
                       </p>
                     </div>
                   </a>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -117,6 +122,12 @@ export default function HubHomePage() {
             <div className="grid grid-cols-3 lg:grid-cols-2 gap-2.5 sm:gap-3.5">
               {hubData.directories.slice(0, 3).map((dir, i) => {
                 const meta = nicheMetaBySlug.get(dir.slug);
+                const heroCovers: Record<string, string> = {
+                  "pet-cat-care": "/images/hero-cats.jpg",
+                  "kitchen-organization": "/images/hero-kitchen.jpg",
+                  "desk-organization": "/images/hero-desk.jpg",
+                };
+                const heroSrc = heroCovers[dir.slug] || dir.coverImage;
                 return (
                   <a
                     key={dir.slug}
@@ -129,7 +140,7 @@ export default function HubHomePage() {
                   >
                     <div className="relative w-full h-full rounded-xl sm:rounded-2xl overflow-hidden">
                       <img
-                        src={dir.coverImage}
+                        src={heroSrc}
                         alt={dir.brandName}
                         className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                       />
