@@ -290,5 +290,90 @@
         "6 Meal Prep Guides"
       ]
     }
+  ],
+  "featuredProducts": [
+    {
+      "nicheSlug": "pet-cat-care",
+      "nicheName": "PurrFect Home Finds",
+      "category": "Litter & Hygiene",
+      "title": "AIPERRO Stainless Steel Litter Box",
+      "bestFor": "Multi-cat homes seeking stronger odor control and easier daily scooping",
+      "image": "/images/cats-1.jpg",
+      "guideUrl": "https://cats.kinfinds.com/products/aiperro-stainless-steel-litter-box-xl-enclosed-b0cskg7pyc"
+    },
+    {
+      "nicheSlug": "pet-cat-care",
+      "nicheName": "PurrFect Home Finds",
+      "category": "Hydration & Feeding",
+      "title": "Veken Innovation Award Winner Stainless Steel Cat Water Fountain",
+      "bestFor": "Indoor cats that need cleaner, fresher running water every day",
+      "image": "/images/cats-2.jpg",
+      "guideUrl": "https://cats.kinfinds.com/products/veken-innovation-award-winner-stainless-steel-cat-b0fpfz7xfj"
+    },
+    {
+      "nicheSlug": "kitchen-organization",
+      "nicheName": "TidyNest Kitchen Finds",
+      "category": "Pantry Containers",
+      "title": "Rubbermaid Brilliance Tritan Plastic Food Storage Containers BPA Free Airtight Lids Ideal for Lunch Meal Prep & Leftovers Set of 5",
+      "bestFor": "Airtight dry-goods storage, meal prep, and stackable pantry visibility",
+      "image": "/images/kitchen-1.jpg",
+      "guideUrl": "https://kitchen.kinfinds.com/products/rubbermaid-brilliance-tritan-plastic-food-storage-containers-b079m8fptw"
+    },
+    {
+      "nicheSlug": "kitchen-organization",
+      "nicheName": "TidyNest Kitchen Finds",
+      "category": "Pantry Containers",
+      "title": "10 Sets 36 oz & 12 oz Glass Food Storage Containers with lids",
+      "bestFor": "Airtight dry-goods storage, meal prep, and stackable pantry visibility",
+      "image": "/images/kitchen-2.jpg",
+      "guideUrl": "https://kitchen.kinfinds.com/products/10-sets-36-oz-12-oz-glass-b0grtkqbcn"
+    },
+    {
+      "nicheSlug": "desk-organization",
+      "nicheName": "CalmDesk Studio Finds",
+      "category": "Monitor Risers & Desk Shelves",
+      "title": "Dual Monitor Stand Riser With Drawer and 2 Pen Holders",
+      "bestFor": "dual-monitor ergonomics, under-shelf keyboard tucking, and cleaner desk sightlines",
+      "image": "/images/desk-1.jpg",
+      "guideUrl": "https://desk.kinfinds.com/products/dual-monitor-stand-riser-with-drawer-and-2-pen-holders-b0djksmv2t"
+    },
+    {
+      "nicheSlug": "desk-organization",
+      "nicheName": "CalmDesk Studio Finds",
+      "category": "Monitor Risers & Desk Shelves",
+      "title": "WESTREE Dual Monitor Stand Riser Wood and Steel Desktop Storage Stand",
+      "bestFor": "dual-monitor ergonomics, under-shelf keyboard tucking, and cleaner desk sightlines",
+      "image": "/images/desk-2.jpg",
+      "guideUrl": "https://desk.kinfinds.com/products/westree-dual-monitor-stand-riser-wood-and-steel-desktop-storage--b09qwc568x"
+    }
+  ],
+  "popularGuides": [
+    {
+      "nicheSlug": "pet-cat-care",
+      "nicheName": "PurrFect Home Finds",
+      "title": "7 Litter Box Odor Hacks Every Multi-Cat Home Needs",
+      "excerpt": "Still smelling ammonia even after scooping? Learn why plastic trays trap odors and the 7 simple daily habits that keep multi-cat apartments fresh without heavy perfumes.",
+      "readTime": "5 min read",
+      "image": "/images/hero-cats.jpg",
+      "url": "https://cats.kinfinds.com/guides/7-litter-box-odor-hacks-multi-cat-homes"
+    },
+    {
+      "nicheSlug": "kitchen-organization",
+      "nicheName": "TidyNest Kitchen Finds",
+      "title": "7 Small Pantry Organization Hacks That Double Your Shelf Space",
+      "excerpt": "Stop losing half-opened pasta bags in the back of your pantry. Learn 7 simple zoning and decanting habits that turn cramped shelves into a calm, visible system.",
+      "readTime": "5 min read",
+      "image": "/images/hero-kitchen.jpg",
+      "url": "https://kitchen.kinfinds.com/guides/7-small-pantry-organization-hacks-save-space"
+    },
+    {
+      "nicheSlug": "desk-organization",
+      "nicheName": "CalmDesk Studio Finds",
+      "title": "7 Minimalist Desk Shelf & Monitor Riser Ideas That Double Your Surface",
+      "excerpt": "Stop losing half your desk to monitor bases and stray notebooks. Learn 7 vertical zoning habits that raise your screen and clear your tabletop.",
+      "readTime": "6 min read",
+      "image": "/images/hero-desk.jpg",
+      "url": "https://desk.kinfinds.com/guides/7-minimalist-desk-shelf-ideas-double-workspace"
+    }
   ]
 }

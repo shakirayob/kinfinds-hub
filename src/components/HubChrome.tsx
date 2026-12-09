@@ -252,7 +252,7 @@ export function HubFooter() {
         <div className="pt-6 border-t border-[#E4D9C8] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500 text-center sm:text-left">
           <p>© {new Date().getFullYear()} {network.hubName} · kinfinds.com</p>
           <p className="max-w-md sm:text-right">
-            Amazon Associate Disclosure: {network.hubName} earns from qualifying purchases through links on our directories (#ad).
+            As an Amazon Associate I earn from qualifying purchases. (#ad)
           </p>
         </div>
       </div>

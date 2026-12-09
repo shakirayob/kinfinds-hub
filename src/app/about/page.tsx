@@ -75,7 +75,7 @@ export default function AboutHubPage() {
             <li className="flex items-start gap-2.5">
               <CheckCircle2 className="w-5 h-5 text-[#2F6B4F] shrink-0 mt-0.5" />
               <span>
-                <strong>Transparent Reader Support:</strong> As an Amazon Associate, we earn from qualifying purchases (#ad) at zero extra cost to you.
+                <strong>Transparent Reader Support:</strong> As an Amazon Associate I earn from qualifying purchases. (#ad)
               </span>
             </li>
           </ul>

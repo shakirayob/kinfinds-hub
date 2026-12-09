@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
   Check,
+  ChevronDown,
+  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import hubData from "@/data/hub.json";
@@ -13,7 +16,7 @@ import { HubFooter, HubHeader, PinterestLogo } from "@/components/HubChrome";
 export const metadata: Metadata = {
   title: `${hubData.brandName} — Calm Your Home, One Corner at a Time`,
   description:
-    "Skip 4,000 mixed reviews. Explore tested Amazon picks, practical room guides, and 5-chapter pocket playbooks for cats, kitchens, and desks.",
+    "Explore research-based product guides, practical room organization articles, and 5-chapter pocket playbooks for cats, kitchens, and desks.",
   alternates: {
     canonical: "https://kinfinds.com/",
   },
@@ -24,6 +27,9 @@ export default function HubHomePage() {
   const totalGuides = hubData.directories.reduce((acc, d) => acc + d.guideCount, 0);
 
   const nicheMetaBySlug = new Map(network.niches.map((n) => [n.slug, n]));
+
+  const primaryDirectories = hubData.directories.slice(0, 3);
+  const secondaryDirectories = hubData.directories.slice(3);
 
   const playbooks = hubData.directories
     .filter((d): d is typeof d & { ebook: NonNullable<typeof d.ebook> } => Boolean(d.ebook?.gumroadUrl))
@@ -39,11 +45,14 @@ export default function HubHomePage() {
       };
     });
 
+  const featuredProducts = hubData.featuredProducts ?? [];
+  const popularGuides = hubData.popularGuides ?? [];
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF6F0] text-[#1F1A17]">
       <HubHeader activePath="/" />
 
-      {/* Warm Editorial Magazine Hero (Mobile-First) */}
+      {/* 1. Headline & KinFinds Description */}
       <section className="relative overflow-hidden border-b border-[#E8DFD3] bg-gradient-to-b from-[#FFFDF9] via-[#FAF6F0] to-[#F4EDE2]">
         <div
           aria-hidden="true"
@@ -58,7 +67,7 @@ export default function HubHomePage() {
           <div className="lg:col-span-7 space-y-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#E5D8C7] text-[#9A4422] text-xs font-bold shadow-2xs">
               <Sparkles className="w-3.5 h-3.5 text-[#C85A32]" />
-              <span>{totalProducts} Hand-Picked Upgrades · {totalGuides} Room Guides</span>
+              <span>{totalProducts} Research-Based Guides · {totalGuides} Room Articles</span>
             </div>
 
             <h1 className="font-editorial font-bold text-[2.15rem] sm:text-5xl lg:text-[3.35rem] tracking-tight leading-[1.07] text-[#1F1A17]">
@@ -67,60 +76,31 @@ export default function HubHomePage() {
             </h1>
 
             <p className="text-stone-600 text-[15px] sm:text-lg max-w-xl leading-relaxed">
-              Tired of digging through 4,000 mixed reviews? Each KinFinds space tackles{" "}
-              <strong className="font-bold text-stone-900">one everyday frustration</strong>—with clean product comparisons, zero-fluff guides, and printable 5-chapter playbooks.
+              Every KinFinds space tackles{" "}
+              <strong className="font-bold text-stone-900">one everyday household bottleneck</strong>—with spec-driven product comparisons, practical setup guides, and printable 5-chapter playbooks.
             </p>
 
-            {/* Catchy Mobile-First "Pick What Bugs You" Selector */}
-            <div className="pt-1 space-y-2.5">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-stone-500">
-                Tap the corner that bugs you most:
-              </p>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                {network.niches.map((n) => {
-                  const liveCount =
-                    hubData.directories.find((d) => d.slug === n.slug)?.productCount ??
-                    n.productCount;
-                  return (
-                  <a
-                    key={n.slug}
-                    href={n.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      backgroundColor: "#FFFFFF",
-                      borderColor: n.theme.softBorder,
-                    }}
-                    className="group flex items-center gap-2.5 p-2.5 sm:p-3 rounded-2xl border-2 hover:shadow-md hover:-translate-y-0.5 transition"
-                  >
-                    <span
-                      style={{ backgroundColor: n.theme.softBg }}
-                      className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-base shrink-0"
-                    >
-                      {n.emoji}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-xs font-extrabold text-stone-900 leading-tight truncate">
-                        {n.shortName}
-                      </p>
-                      <p
-                        style={{ color: n.theme.accent }}
-                        className="text-[10px] font-bold mt-0.5 inline-flex items-center gap-0.5 truncate"
-                      >
-                        {liveCount} picks <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition" />
-                      </p>
-                    </div>
-                  </a>
-                  );
-                })}
-              </div>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="#directories"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#C85A32] hover:bg-[#AD4924] text-white text-sm font-extrabold transition shadow-xs"
+              >
+                Explore Main Categories <ArrowRight className="w-4 h-4" />
+              </a>
+              <a
+                href="#popular-guides"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-[#E2D6C5] hover:border-[#C85A32] text-stone-800 text-sm font-bold transition"
+              >
+                <BookOpen className="w-4 h-4 text-[#C85A32]" />
+                Read Popular Guides
+              </a>
             </div>
           </div>
 
-          {/* Editorial Collage (Top 3 Niche Polaroid Cards - Desktop Only) */}
+          {/* Editorial Collage (Top 3 Main Categories) */}
           <div className="hidden lg:block lg:col-span-5">
-            <div className="grid grid-cols-3 lg:grid-cols-2 gap-2.5 sm:gap-3.5">
-              {hubData.directories.slice(0, 3).map((dir, i) => {
+            <div className="grid grid-cols-2 gap-3.5">
+              {primaryDirectories.map((dir, i) => {
                 const meta = nicheMetaBySlug.get(dir.slug);
                 const heroCovers: Record<string, string> = {
                   "pet-cat-care": "/images/hero-cats.jpg",
@@ -134,23 +114,23 @@ export default function HubHomePage() {
                     href={dir.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`group relative rounded-2xl sm:rounded-3xl overflow-hidden bg-white p-1.5 sm:p-2 border border-[#E5D8C7] shadow-sm hover:shadow-lg transition ${
-                      i === 0 ? "lg:col-span-2 aspect-[4/5] lg:aspect-[16/9]" : "aspect-[4/5] lg:aspect-square"
+                    className={`group relative rounded-3xl overflow-hidden bg-white p-2 border border-[#E5D8C7] shadow-sm hover:shadow-lg transition ${
+                      i === 0 ? "col-span-2 aspect-[16/9]" : "aspect-square"
                     }`}
                   >
-                    <div className="relative w-full h-full rounded-xl sm:rounded-2xl overflow-hidden">
+                    <div className="relative w-full h-full rounded-2xl overflow-hidden">
                       <img
                         src={heroSrc}
                         alt={dir.brandName}
                         className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
-                      <div className="absolute bottom-2 left-2 right-2 text-white">
-                        <span className="text-[10px] sm:text-xs font-extrabold leading-tight block truncate">
+                      <div className="absolute bottom-2.5 left-3 right-3 text-white">
+                        <span className="text-xs font-extrabold leading-tight block truncate">
                           {meta?.emoji} {meta?.shortName || dir.brandName}
                         </span>
-                        <span className="hidden sm:block text-[11px] text-white/85 font-medium truncate">
-                          {dir.productCount} curated picks
+                        <span className="text-[11px] text-white/85 font-medium truncate block">
+                          {dir.productCount} guides · {dir.guideCount} articles
                         </span>
                       </div>
                     </div>
@@ -163,24 +143,24 @@ export default function HubHomePage() {
       </section>
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-14 sm:space-y-18">
-        {/* Niche Spaces Section */}
-        <section id="directories" className="space-y-6 scroll-mt-20">
+        {/* 2. Main Categories (Top 3 Prominent + Secondary Expandable All 12) */}
+        <section id="directories" className="space-y-7 scroll-mt-20">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
               <span className="text-xs font-extrabold uppercase tracking-wider text-[#C85A32]">
-                {hubData.directories.length} Dedicated Niche Directories
+                Start Here · Top 3 Core Spaces
               </span>
               <h2 className="font-editorial font-bold text-2xl sm:text-3xl text-[#1F1A17] mt-1">
-                Explore by Room &amp; Routine
+                Main Categories
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-stone-600 max-w-md">
-              Every space has its own focused catalog, hands-on setup guides, and daily Pinterest inspiration.
+              Our three flagship directories for calmer daily routines, plus {secondaryDirectories.length} specialized home spaces below.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {hubData.directories.map((dir) => {
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {primaryDirectories.map((dir) => {
               const meta = nicheMetaBySlug.get(dir.slug);
               const accent = meta?.theme.accent || "#C85A32";
               const softBg = meta?.theme.softBg || "#FFF1EC";
@@ -232,23 +212,6 @@ export default function HubHomePage() {
                         </p>
                       </div>
 
-                      {/* Clean 3-thumbnail strip on sm+ so mobile stays breezy & compact */}
-                      <div className="hidden sm:grid grid-cols-3 gap-2">
-                        {dir.previewImages.map((imgSrc, i) => (
-                          <div
-                            key={i}
-                            className="aspect-square rounded-xl overflow-hidden bg-white p-1.5 border border-stone-200/70"
-                          >
-                            <img
-                              src={imgSrc}
-                              alt={`${dir.brandName} ${dir.category} curated pick ${i + 1}`}
-                              loading="lazy"
-                              className="w-full h-full object-contain"
-                            />
-                          </div>
-                        ))}
-                      </div>
-
                       <div className="flex flex-wrap gap-1.5">
                         {dir.highlights.map((h) => (
                           <span
@@ -292,9 +255,223 @@ export default function HubHomePage() {
               );
             })}
           </div>
+
+          {/* Remaining 9 Categories (Compact, Accessible, Non-Cluttered) */}
+          {secondaryDirectories.length > 0 && (
+            <details className="bg-white border border-[#E8DFD3] rounded-3xl p-5 sm:p-6 group">
+              <summary className="list-none cursor-pointer flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-stone-500">
+                    More KinFinds Spaces ({secondaryDirectories.length})
+                  </p>
+                  <p className="font-editorial font-bold text-lg text-[#1F1A17]">
+                    Browse All Other Room &amp; Routine Categories
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FAF6F0] border border-[#E5D8C7] text-xs font-extrabold text-stone-800 group-open:bg-[#1F1A17] group-open:text-white transition">
+                  View {secondaryDirectories.length} More
+                  <ChevronDown className="w-4 h-4 group-open:rotate-180 transition" />
+                </span>
+              </summary>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 pt-5 mt-5 border-t border-[#EFE6DA]">
+                {secondaryDirectories.map((dir) => {
+                  const meta = nicheMetaBySlug.get(dir.slug);
+                  return (
+                    <a
+                      key={dir.slug}
+                      href={dir.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        backgroundColor: meta?.theme.softBg || "#FAF6F0",
+                        borderColor: meta?.theme.softBorder || "#E8DFD3",
+                      }}
+                      className="flex items-center justify-between gap-3 p-4 rounded-2xl border hover:shadow-sm transition"
+                    >
+                      <div className="min-w-0">
+                        <p className="font-bold text-sm text-stone-900 truncate">
+                          {meta?.emoji} {dir.brandName}
+                        </p>
+                        <p className="text-xs text-stone-600 truncate mt-0.5">
+                          {dir.category} · {dir.productCount} picks
+                        </p>
+                      </div>
+                      <ArrowUpRight className="w-4 h-4 shrink-0" style={{ color: meta?.theme.accent || "#C85A32" }} />
+                    </a>
+                  );
+                })}
+              </div>
+            </details>
+          )}
         </section>
 
-        {/* Pocket Playbooks Showcase (Warm Magazine Spread) */}
+        {/* 3. Featured Products */}
+        {featuredProducts.length > 0 && (
+          <section className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <span className="text-xs font-extrabold uppercase tracking-wider text-[#C85A32]">
+                  Research-Based Product Guides
+                </span>
+                <h2 className="font-editorial font-bold text-2xl sm:text-3xl text-[#1F1A17] mt-1">
+                  Featured Products
+                </h2>
+              </div>
+              <p className="text-xs sm:text-sm text-stone-600 max-w-md">
+                Problem-solving essentials with clear specs, pros &amp; cons, dimensions, and alternatives.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {featuredProducts.map((item) => {
+                const meta = nicheMetaBySlug.get(item.nicheSlug);
+                return (
+                  <a
+                    key={item.guideUrl}
+                    href={item.guideUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group bg-white border border-[#E8DFD3] hover:border-[#C85A32] rounded-3xl overflow-hidden flex flex-col justify-between shadow-2xs hover:shadow-md transition"
+                  >
+                    <div>
+                      <div className="aspect-[4/3] bg-white border-b border-stone-100 p-5 flex items-center justify-center">
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          loading="lazy"
+                          className="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300"
+                        />
+                      </div>
+                      <div className="p-5 space-y-2">
+                        <span
+                          style={{
+                            backgroundColor: meta?.theme.softBg || "#FFF1EC",
+                            color: meta?.theme.softText || "#8F2D19",
+                          }}
+                          className="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full"
+                        >
+                          {meta?.emoji} {item.category}
+                        </span>
+                        <h3 className="font-editorial font-bold text-lg text-[#1F1A17] leading-snug line-clamp-2 group-hover:text-[#C85A32] transition">
+                          {item.title}
+                        </h3>
+                        <p className="text-xs text-stone-600 line-clamp-2 leading-relaxed">
+                          {item.bestFor}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="px-5 py-3.5 bg-[#FAF8F5] border-t border-stone-100 flex items-center justify-between text-xs font-extrabold text-[#C85A32]">
+                      <span>Read Product Guide</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* 4. Popular Guides */}
+        {popularGuides.length > 0 && (
+          <section id="popular-guides" className="space-y-6 scroll-mt-20">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <span className="text-xs font-extrabold uppercase tracking-wider text-[#2F6B4F]">
+                  Step-by-Step Room Solutions
+                </span>
+                <h2 className="font-editorial font-bold text-2xl sm:text-3xl text-[#1F1A17] mt-1">
+                  Popular Guides
+                </h2>
+              </div>
+              <p className="text-xs sm:text-sm text-stone-600 max-w-md">
+                Practical checklists, measurement tips, and layout comparisons before you buy.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {popularGuides.map((guide) => {
+                const meta = nicheMetaBySlug.get(guide.nicheSlug);
+                return (
+                  <a
+                    key={guide.url}
+                    href={guide.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group bg-white border border-[#E8DFD3] hover:border-[#2F6B4F] rounded-3xl overflow-hidden flex flex-col justify-between shadow-2xs hover:shadow-md transition"
+                  >
+                    <div>
+                      <div className="aspect-[16/10] bg-stone-100 overflow-hidden">
+                        <img
+                          src={guide.image}
+                          alt={guide.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                        />
+                      </div>
+                      <div className="p-5 space-y-2">
+                        <div className="flex items-center justify-between text-[11px] font-bold text-stone-500">
+                          <span style={{ color: meta?.theme.accent || "#2F6B4F" }}>
+                            {meta?.emoji} {guide.nicheName}
+                          </span>
+                          <span>{guide.readTime}</span>
+                        </div>
+                        <h3 className="font-editorial font-bold text-lg text-[#1F1A17] leading-snug line-clamp-2 group-hover:text-[#2F6B4F] transition">
+                          {guide.title}
+                        </h3>
+                        <p className="text-xs text-stone-600 line-clamp-3 leading-relaxed">
+                          {guide.excerpt}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="px-5 py-3.5 bg-[#FAF8F5] border-t border-stone-100 flex items-center justify-between text-xs font-extrabold text-[#2F6B4F]">
+                      <span>Read Full Guide</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* 5. How KinFinds Selects Products */}
+        <section className="bg-white border border-[#E8DFD3] rounded-3xl p-6 sm:p-9 space-y-6">
+          <div className="max-w-xl">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#2F6B4F]">
+              Research-Based Selection
+            </span>
+            <h2 className="font-editorial font-bold text-2xl sm:text-3xl text-[#1F1A17] mt-1">
+              How KinFinds Selects Products
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm text-stone-600 leading-relaxed">
+            <div className="p-4 rounded-2xl bg-[#FAF6F0] border border-[#EFE6DA] space-y-1.5">
+              <p className="text-lg">🧹</p>
+              <h3 className="font-bold text-[#1F1A17] text-base">Start with the Problem</h3>
+              <p>
+                We don&apos;t list random gadgets. Every guide starts with a specific daily bottleneck—litter odor, tight pantry shelves, or tangled desk cables.
+              </p>
+            </div>
+            <div className="p-4 rounded-2xl bg-[#FAF6F0] border border-[#EFE6DA] space-y-1.5">
+              <p className="text-lg">📐</p>
+              <h3 className="font-bold text-[#1F1A17] text-base">Specs, Materials &amp; Trade-Offs</h3>
+              <p>
+                We break down manufacturer dimensions, materials (like 304 stainless steel or BPA-free Tritan), pros, cons, and alternatives so you can compare clearly.
+              </p>
+            </div>
+            <div className="p-4 rounded-2xl bg-[#FAF6F0] border border-[#EFE6DA] space-y-1.5">
+              <p className="text-lg">🏷️</p>
+              <h3 className="font-bold text-[#1F1A17] text-base">Live Pricing on Amazon</h3>
+              <p>
+                We never display stale prices or unverified stock badges. Click through to Amazon to check current pricing, availability, and delivery options.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* 6. Pocket Playbooks Showcase */}
         {playbooks.length > 0 && (
           <section className="rounded-3xl border-2 border-[#E6D5C1] bg-gradient-to-br from-[#FFF9F2] via-white to-[#F7EFE4] p-5 sm:p-8 md:p-10 space-y-6 shadow-xs">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -361,39 +538,31 @@ export default function HubHomePage() {
           </section>
         )}
 
-        {/* Friendly Non-Corporate "How We Pick" */}
-        <section className="bg-white border border-[#E8DFD3] rounded-3xl p-6 sm:p-9 space-y-6">
-          <div className="max-w-xl">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-[#2F6B4F]">
-              Zero Sponsored Hype
-            </span>
-            <h2 className="font-editorial font-bold text-2xl sm:text-3xl text-[#1F1A17] mt-1">
-              How We Pick What Earns a Spot
-            </h2>
+        {/* 7. About Us & Affiliate Disclosure */}
+        <section className="bg-[#FFFDF9] border border-[#E5D8C7] rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#9A4422]">
+              <ShieldCheck className="w-4 h-4 text-[#C85A32]" />
+              About KinFinds &amp; Affiliate Disclosure
+            </div>
+            <p className="text-sm text-stone-700 leading-relaxed">
+              KinFinds is an independent home organization directory network. Our product guides are research-based summaries built from manufacturer specifications and practical room-planning criteria.{" "}
+              <strong className="text-stone-900">As an Amazon Associate I earn from qualifying purchases.</strong>
+            </p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm text-stone-600 leading-relaxed">
-            <div className="p-4 rounded-2xl bg-[#FAF6F0] border border-[#EFE6DA] space-y-1.5">
-              <p className="text-lg">🧹</p>
-              <h3 className="font-bold text-[#1F1A17] text-base">Start with the Mess</h3>
-              <p>
-                We don&apos;t list random gadgets. Every pick solves a real daily annoyance—ammonia litter smells, deep cabinet black holes, or dangling desk bricks.
-              </p>
-            </div>
-            <div className="p-4 rounded-2xl bg-[#FAF6F0] border border-[#EFE6DA] space-y-1.5">
-              <p className="text-lg">🔍</p>
-              <h3 className="font-bold text-[#1F1A17] text-base">Clean Product View + Real Rooms</h3>
-              <p>
-                Browse crisp white-background product cards so you see exact shapes and sizes—plus room setup ideas so you know how it fits at home.
-              </p>
-            </div>
-            <div className="p-4 rounded-2xl bg-[#FAF6F0] border border-[#EFE6DA] space-y-1.5">
-              <p className="text-lg">🏷️</p>
-              <h3 className="font-bold text-[#1F1A17] text-base">Live Amazon Checkout</h3>
-              <p>
-                No stale prices or fake countdowns. Every button takes you straight to Amazon to check live Prime stock, coupons, and verified buyer photos.
-              </p>
-            </div>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Link
+              href="/about"
+              className="px-4 py-2.5 rounded-xl bg-white border border-[#E2D6C5] hover:border-[#C85A32] text-xs font-bold text-stone-800 transition"
+            >
+              About Us
+            </Link>
+            <Link
+              href="/privacy"
+              className="px-4 py-2.5 rounded-xl bg-white border border-[#E2D6C5] hover:border-[#C85A32] text-xs font-bold text-stone-800 transition"
+            >
+              Privacy &amp; Disclosure
+            </Link>
           </div>
         </section>
       </main>
